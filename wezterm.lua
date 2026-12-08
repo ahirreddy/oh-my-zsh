@@ -15,31 +15,7 @@ config.audible_bell = "Disabled"
 -- config.color_scheme = 'Solarized (dark) (terminal.sexy)'
 -- config.color_scheme = 'Solarized Dark Higher Contrast'
 
-config.ssh_domains = {
-  {
-    name = 'universe2',
-    remote_address = 'devbox.databricks.com',
-    username = 'ahirreddy',
-  },
-}
-
 config.window_decorations = 'RESIZE|INTEGRATED_BUTTONS'
-
-wezterm.on('spawn-new-tab-in-devbox', function(window, pane)
-  wezterm.log_info('Spawning new tab in devbox')
-  wezterm.log_info('Current pane domain: ' .. pane:get_domain_name())
-  local cwd = pane:get_current_working_dir().file_path;
-  wezterm.log_info('Spawning from devbox pane')
-  wezterm.log_info('Current working directory: ' .. cwd)
-  -- Spawn a new tab in devbox using the current working directory
-  window:perform_action(
-    wezterm.action.SpawnCommandInNewTab {
-      domain = { DomainName = pane:get_domain_name() },
-      cwd = cwd,
-    },
-    pane
-  )
-end)
 
 config.keys = {
   { key = 'd', mods = 'CMD|SHIFT', action = action.SplitVertical { domain = 'CurrentPaneDomain' } },
@@ -54,16 +30,10 @@ config.keys = {
     key = 't',
     mods = 'CMD',
     action = action.SpawnCommandInNewTab {
-      domain = 'DefaultDomain', -- DefaultDomain is "local"
+      domain = 'DefaultDomain', -- Local shell
     },
   },
-  {
-    key = 'T',
-    mods = 'CMD|SHIFT',
-    action = wezterm.action_callback(function(window, pane)
-      wezterm.emit('spawn-new-tab-in-devbox', window, pane)
-    end),
-  }
+  { key = 'T', mods = 'CMD|SHIFT', action = action.SpawnTab 'CurrentPaneDomain' }
 }
 
 -- Font settings
@@ -160,7 +130,6 @@ config.tab_max_width = 10000
 config.scrollback_lines = 1000000
 
 wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_width)
-  local domain_name = tab.active_pane.domain_name
 
   -- Default colors
   local bg_color = "#586E75"
@@ -173,11 +142,6 @@ wezterm.on('format-tab-title', function(tab, tabs, panes, config, hover, max_wid
   -- Truncate and pad title based on tab width
   local title = wezterm.truncate_right(tab.active_pane.title, tab_width - 2)
   title = wezterm.pad_right(title, tab_width - 2)
-
-  -- Customize for devbox domain
-  if domain_name ~= 'local' then
-    title = '⚡' .. domain_name .. ': ' .. title
-  end
 
   return {
     { Text = ' ' .. title .. ' ' },

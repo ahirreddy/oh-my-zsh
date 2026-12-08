@@ -1,0 +1,74 @@
+# Port of ahirreddy/oh-my-zsh/wezterm.lua (master).
+# SSH domains intentionally omitted. Both tab shortcuts open local shells.
+font-family = Monaco
+font-size = 12
+font-feature = -calt
+font-feature = -clig
+font-feature = -liga
+
+# Display P3 inputs calibrated against WezTerm on this monitor.
+foreground = #829496
+background = #002B36
+cursor-color = #829496
+cursor-text = #002B36
+selection-foreground = #829496
+selection-background = #003642
+palette = 0=#003642
+palette = 1=#E12F33
+palette = 2=#859A09
+palette = 3=#B88A0D
+palette = 4=#038AD1
+palette = 5=#D73183
+palette = 6=#15A198
+palette = 7=#EFE8D5
+palette = 8=#002B36
+palette = 9=#CF4A1D
+palette = 10=#576E75
+palette = 11=#647B83
+palette = 12=#829496
+palette = 13=#696FC3
+palette = 14=#92A1A1
+palette = 15=#FEF6E3
+
+# WezTerm is the reference. On this 2x display, its 10 physical pixels
+# correspond to 5 Ghostty points. Top padding must be whole points,
+# so 7 points / 14 pixels is the closest to WezTerm's 15 pixels.
+window-padding-x = 5
+window-padding-y = 7,1
+window-padding-balance = false
+cursor-style = block
+cursor-style-blink = false
+bell-features = no-system,no-audio
+macos-titlebar-style = tabs
+window-theme = dark
+scrollbar = system
+# Ghostty measures scrollback in bytes, not lines. Large, lazily allocated
+# buffer approximates the original million-line history; capacity varies.
+scrollback-limit = 1000000000
+
+keybind = cmd+d=new_split:right
+keybind = cmd+shift+d=new_split:down
+keybind = cmd+k=clear_screen
+keybind = cmd+w=close_surface
+keybind = cmd+shift+w=close_tab
+keybind = cmd+left=text:\x1b[H
+keybind = cmd+right=text:\x1b[F
+keybind = cmd+shift+p=toggle_command_palette
+keybind = cmd+t=new_tab
+keybind = cmd+shift+t=new_tab
+confirm-close-surface = false
+window-inherit-working-directory = true
+
+# Ghostty uses native macOS tabs; the Lua tab-title formatter, custom tab
+# colors/widths, and scrollbar thumb/minimum height have no direct equivalent.
+
+# Measured with CSI 16t at Monaco 12 on this display:
+# WezTerm: 14 x 33 physical pixels; Ghostty default: 14 x 32.
+adjust-cell-height = 1
+adjust-cursor-height = 1
+# WezTerm's default is BrightAndBold; Ghostty otherwise keeps ANSI 0-7.
+bold-color = bright
+font-thicken = false
+minimum-contrast = 1
+# Display P3 more closely matches the sampled WezTerm colors on this display.
+window-colorspace = display-p3
